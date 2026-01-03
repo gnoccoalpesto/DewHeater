@@ -63,7 +63,7 @@ TestResults/
 
 # Secrets
 secrets.json
-# **/secrets.h
+**/secrets.h
 
 # Ignore JetBrains Rider caches
 .idea/
