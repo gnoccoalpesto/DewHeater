@@ -1,0 +1,12 @@
+<Project>
+    <PropertyGroup>
+        <ArtifactsRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\\..\\artifacts\\'))</ArtifactsRoot>
+        <BaseOutputPath>$(ArtifactsRoot)pc\\$(MSBuildProjectName)\\bin\\</BaseOutputPath>
+        <BaseIntermediateOutputPath>$(ArtifactsRoot)pc\\$(MSBuildProjectName)\\obj\\</BaseIntermediateOutputPath>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+</Project>

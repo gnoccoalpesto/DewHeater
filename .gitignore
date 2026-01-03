@@ -1,0 +1,73 @@
+# Ignore build output folders
+/artifacts/
+
+# Ignore compiled binaries and intermediate files
+**/bin/
+**/obj/
+
+# Ignore firmware build folders (repo root and nested)
+**/firmware/**/build/
+
+# Ignore Clangd configuration files
+.clangd
+sdkconfig
+sdkconfig.old
+**/sdkconfig
+
+# Ignore Templates
+**/firmware/**/Templates/
+
+# Ignore firmware tests and my components [FOR NOW]
+**/firmware/**/tests/
+**/firmware/components/
+
+# Ignore pc Diagnostics and UI [FOR NOW]
+**/DewController.Diagnostics/
+**/DewController.UI/
+
+# Visual Studio temporary files, build results, and
+# user-specific files
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Rider
+.idea/
+*.sln.DotSettings
+
+# VS Code
+.vscode/
+
+# NuGet packages and caches
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test results
+TestResults/
+
+# dotnet publish output (optional)
+# wwwroot/
+
+# Secrets
+secrets.json
+# **/secrets.h
+
+# Ignore JetBrains Rider caches
+.idea/
+
+# Ignore global tools
+.dotnet/tools/
+

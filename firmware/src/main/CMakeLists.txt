@@ -1,0 +1,21 @@
+idf_component_register(
+    SRCS
+        "main.cpp"
+        "wifi.cpp"
+        "alpaca.cpp"
+        "dew_control.cpp"
+        "dew_debugger.cpp"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        driver
+        freertos
+        log
+        json
+        esp_event
+        esp_netif
+        esp_http_server
+        esp_wifi
+        nvs_flash
+        app_update 
+)

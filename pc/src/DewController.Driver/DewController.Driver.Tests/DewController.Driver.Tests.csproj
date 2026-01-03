@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<IsXUnitTestProject>true</IsXUnitTestProject>
+	</PropertyGroup>
+	
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="xunit.skippablefact" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="DiffEngine" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DewController.Driver\DewController.Driver.csproj" />
+  </ItemGroup>
+</Project>

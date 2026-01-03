@@ -1,0 +1,58 @@
+<Solution>
+  <Folder Name="/_SolutionItems/">
+    <File Path="DewHeater.slnx" />
+    <File Path="README.md" />
+    <File Path=".gitignore" />
+  </Folder>
+  <!-- firmware -->
+  <Folder Name="/firmware/">
+    <File Path="firmware/README.md" />
+  </Folder>
+  <!-- firmware src-->
+  <Folder Name="/firmware/main/">
+    <File Path="firmware/src/main/alpaca.h" />
+    <File Path="firmware/src/main/alpaca.cpp" />
+    <File Path="firmware/src/main/dew_control.h" />
+    <File Path="firmware/src/main/dew_debugger.h" />
+    <File Path="firmware/src/main/dew_debugger.cpp" />
+    <File Path="firmware/src/main/wifi.h" />
+    <File Path="firmware/src/main/wifi.cpp" />
+    <File Path="firmware/src/main/main.cpp" />
+  </Folder>
+  <!-- pc -->
+  <Folder Name="/pc/">
+    <File Path="pc/README.md" />
+    <File Path="pc/DewController.slnx" />
+  </Folder>
+  <Folder Name="/pc/src/">
+    <File Path="pc/src/Directory.Build.props" />
+    <File Path="pc/src/Directory.Build.targets" />
+    <File Path="pc/src/Directory.Packages.props" />
+  </Folder>
+  <!-- pc alpaca discovery -->
+  <Folder Name="/pc/src/AlpacaDiscovery/">
+    <File Path="pc/src/AlpacaDiscovery/README.md" />
+    <Project Path="pc/src/AlpacaDiscovery/AlpacaDiscovery/AlpacaDiscovery.csproj" />
+    <Project Path="pc/src/AlpacaDiscovery/AlpacaDiscovery.Tests/AlpacaDiscovery.Tests.csproj" />
+  </Folder>
+  <!-- pc driver -->
+  <Folder Name="/pc/src/DewController.Driver/">
+    <File Path="pc/src/DewController.Driver/README.md" />
+    <Project Path="pc/src/DewController.Driver/DewController.Driver/DewController.Driver.csproj" />
+    <Project Path="pc/src/DewController.Driver/DewController.Driver.Tests/DewController.Driver.Tests.csproj" />
+  </Folder>
+  <!-- pc ui -->
+  <Folder Name="/pc/src/DewController.UI/">
+    <File Path="pc/src/DewController.UI/README.md" />
+    <Project Path="pc/src/DewController.UI/DewController.UI.csproj" />
+  </Folder>
+  <!-- pc diagnostics -->
+  <Folder Name="/pc/src/DewController.Diagnostics/">
+    <File Path="pc/src/DewController.Diagnostics/README.md" />
+    <Project Path="pc/src/DewController.Diagnostics/DewController.Diagnostics.csproj" />
+  </Folder>
+  <!-- templates -->
+  <Folder Name="/templates/">
+    <File Path="../Templates/README.md" />
+  </Folder>
+</Solution>

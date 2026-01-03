@@ -1,0 +1,22 @@
+<Solution>
+  <!-- <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path=".gitattributes" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src/Directory.Build.props" />
+    <File Path="src/Directory.Build.targets" />
+    <File Path="src/Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/WCS.API/">
+    <File Path="src/WCS.API/README.md" />
+    <File Path="src/WCS.API/WCS.API.slnf" />
+    <Project Path="src/WCS.API/WCS.API.Tests/WCS.API.Tests.csproj" />
+    <Project Path="src/WCS.API/WCS.API/WCS.API.csproj" />
+  </Folder>
+  <Folder Name="/src/AlpacaDiscovery/">
+    <Project Path="src/AlpacaDiscovery/AlpacaDiscovery.csproj" />
+    <Project Path="src/AlpacaDiscovery.Tests/AlpacaDiscovery.Tests.csproj" />
+  </Folder> -->
+</Solution>
