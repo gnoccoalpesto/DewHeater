@@ -19,7 +19,8 @@ public class ManagementApiTests
     [SkippableFact]
     public async Task GetConfiguredDevicesAsync_ReturnsDevicesByUid()
     {
-        var devices = await Discovery.DiscoverAsync(TimeSpan.FromSeconds(3));
+        var devices = await Discovery.DiscoverAsync(TimeSpan.FromSeconds(5));
+        Assert.NotNull(devices);
         Assert.NotEmpty(devices);
 
         foreach (var d in devices)

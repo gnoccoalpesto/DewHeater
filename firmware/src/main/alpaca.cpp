@@ -1,40 +1,5 @@
 #include "alpaca.h"
-#include "dew_control.h"
-#include "config.h"
 
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-
-#include <esp_log.h>
-#include <freertos/FreeRTOS.h>
-#include <freertos/task.h>
-
-#include <nvs.h>
-#include <nvs_flash.h>
-#include <esp_system.h>
-#include <esp_random.h>
-
-#include <cJSON.h>
-
-#include <cmath>
-
-#include <string>
-#include <vector>
-
-#include <esp_event.h>
-#include <esp_netif.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
-#include <unistd.h>
-#include <esp_http_server.h>
-
-// Alpaca error codes (from AlpacaErrorConsts.h template)
-static const int32_t kAlpacaSuccess = 0x0;
-static const int32_t kAlpacaNotImplemented = 0x400;
-static const int32_t kAlpacaInvalidValue = 0x401;
-static const int32_t kAlpacaNotConnected = 0x407;
 
 // Forward declarations (some helpers are used before their definitions)
 static esp_err_t alpaca_send_response(httpd_req_t *req, cJSON *root, int32_t client_transaction_id);
@@ -114,7 +79,6 @@ static bool alpaca_try_get_query_i32(httpd_req_t *req, const char *key, int32_t 
 
   return false;
 }
-
 
 // Non-mutating query/body parser: finds key=value pairs separated by '&'.
 static bool alpaca_find_param_ci(const char *kv, const char *key, char *out_value, size_t out_value_len)
@@ -1106,9 +1070,10 @@ static void alpaca_udp_task(void *arg) {
   vTaskDelete(NULL);
 }
 
-esp_err_t alpaca_start(httpd_handle_t server, uint16_t alpaca_http_port) {
+// esp_err_t alpaca_start(httpd_handle_t server, uint16_t alpaca_http_port) {
+esp_err_t alpaca_init(httpd_handle_t server, uint16_t alpaca_http_port) {
 
-  if (alpaca_http_port != 0)
+   if (alpaca_http_port != 0)
   {
     g_alpaca_http_port = alpaca_http_port;
   }
@@ -1390,5 +1355,24 @@ esp_err_t alpaca_start(httpd_handle_t server, uint16_t alpaca_http_port) {
   }
 
   ESP_LOGI(TAG, "Alpaca services started");
+  ESP_LOGI(TAG, "Starting Discovery server");
+
   return ESP_OK;
+}
+
+void alpaca_start() {
+  
+  // TODO move config to alpaca.h ?
+  httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+  
+  config.server_port = ALPACA_TCP_PORT; // ALPACA PORT OVERRIDE
+  config.stack_size = 8192;
+  config.max_uri_handlers = 64; // Default is 8, adjust to handle routes
+  // TODO uri matchers
+  config.uri_match_fn = httpd_uri_match_wildcard; // allow wildcard URIs like /api/v1/dewstrip/*
+
+  httpd_handle_t esp_http_server;
+  ESP_ERROR_CHECK(httpd_start(&esp_http_server, &config));
+
+  ESP_ERROR_CHECK(alpaca_init(esp_http_server, (uint16_t)config.server_port));
 }

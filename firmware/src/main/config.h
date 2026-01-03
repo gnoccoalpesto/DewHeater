@@ -2,13 +2,12 @@
 
 #define DEBUG 1
 
+#include "defaults.h"
+
 // Device info
 #define DEVICENAME          "dew_controller"
 #define VERSION             "1.0.0"
-
 static const char *TAG = DEVICENAME;
-
-#include <esp_log.h>
 
 // WiFi config
 #define HOSTNAME             DEVICENAME

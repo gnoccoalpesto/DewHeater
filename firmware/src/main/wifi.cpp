@@ -1,14 +1,6 @@
-// #include "sdkconfig.h"
+#include "config.h"
 #include "wifi.h"
 
-#include <esp_app_desc.h>
-#include <esp_event.h>
-#include <esp_http_server.h>
-#include <esp_log.h>
-#include <esp_netif.h>
-#include <esp_ota_ops.h>
-#include <esp_wifi.h>
-#include <nvs_flash.h>
 
 static void event_handler(void *arg, 
                           esp_event_base_t event_base,
@@ -114,4 +106,8 @@ extern "C" esp_err_t wifi_init_sta(const char *ssid,
 
   ESP_LOGI(TAG, "WiFi initialized (SSID='%s')", ssid ? ssid : "");
   return ESP_OK;
+}
+
+extern "C" void wifi_connect() {
+  ESP_ERROR_CHECK(wifi_init_sta(WIFI_SSID, WIFI_PASSWORD, HOSTNAME));
 }

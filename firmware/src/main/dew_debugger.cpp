@@ -1,12 +1,3 @@
-#include "dew_debugger.h"
-
-#include "config.h"
-#include "dew_control.h"
-
-#include <freertos/FreeRTOS.h>
-#include <freertos/task.h>
-#include <esp_log.h>
-
 // Task implementation local to this compilation unit
 static void dew_state_debugger_task(void *arg) {
   (void)arg;
